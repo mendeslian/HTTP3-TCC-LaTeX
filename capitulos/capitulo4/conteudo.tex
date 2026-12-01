@@ -234,7 +234,7 @@ A integração de HTTP/3 com Node.js por proxy reverso expõe desafios operacion
 \hline
 \textbf{Desafio} & \textbf{Mitigação no artefato} \\
 \hline
-Ausência de suporte QUIC nativo no Node.js (NODE.JS, 2025) & Terminação HTTP/3 no NGINX; \textit{backend} inalterado em HTTP/1.1 \\
+Ausência de suporte nativo estável a HTTP/3 no Node.js (NODE.JS, 2025, 2026e) & Terminação HTTP/3 no NGINX; \textit{backend} inalterado em HTTP/1.1 \\
 UDP e TLS na borda (porta 8443) & Certificados locais; listen QUIC com reuseport; documentação de validação manual no repositório \\
 Negociação HTTP/3 (Alt-Svc) vs comparação controlada & O h2load pede o protocolo na flag: \texttt{-{}-h1}, \texttt{-{}-alpn-list=h2} ou \texttt{-{}-h3} \\
 Um gerador por protocolo & h2load do nghttp2 1.70.0 no mesmo contêiner, com o JSON convertido ao esquema de aggregate.ts \\
